@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-Agent Assistant — Ask</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <div class="brand">AI</div>
+    </div>
+  </nav>
+
+  <div class="page-wrap">
+    <div class="container">
+      <h1>🤖 Multi-Agent Assistant</h1>
+
+      <div class="chat-box">
+        <input type="text" id="query" placeholder="Ask your question...">
+        <button id="sendBtn">Ask</button>
+        <div id="responseBox"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('sendBtn').onclick = async () => {
+      const query = document.getElementById('query').value;
+      if (!query) return;
+      const res = await fetch('/ask', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query })
+      });
+      const data = await res.json();
+      const box = document.getElementById('responseBox');
+      box.innerHTML += `<p><b>You:</b> ${escapeHtml(query)}</p>`;
+      let resp = data;
+      // Normalize to object with type/text
+      if (typeof resp === 'string') resp = { type: 'ok', text: resp };
+
+      if (resp.type === 'ok') {
+        box.innerHTML += `<p><b>Bot:</b> ${escapeHtml(resp.text || '')}</p>`;
+        if (resp.preview) {
+          box.innerHTML += renderPreview(resp.preview);
+        }
+        if (resp.text_snippets) {
+          box.innerHTML += renderSnippets(resp.text_snippets);
+        }
+      } else {
+        // show 'sorry' for any error/empty
+        box.innerHTML += `<p><b>Bot:</b> ${escapeHtml(resp.text || 'sorry')}</p>`;
+      }
+
+      document.getElementById('query').value = '';
+      box.scrollTop = box.scrollHeight;
+    };
+
+    function renderPreview(rows) {
+      if (!rows || !rows.length) return '';
+      const cols = Object.keys(rows[0]);
+      let html = '<div class="table-wrap"><table><thead><tr>' + cols.map(c=>`<th>${c}</th>`).join('') + '</tr></thead><tbody>';
+      rows.forEach(r=>{
+        html += '<tr>' + cols.map(c=>`<td>${escapeHtml(r[c]|| '')}</td>`).join('') + '</tr>';
+      });
+      html += '</tbody></table></div>';
+      return html;
+    }
+
+    function renderSnippets(snips) {
+      if (!snips || !snips.length) return '';
+      let html = '<div class="snippets"><h4>Text document matches</h4>';
+      snips.forEach(s => {
+        html += `<div class="snippet"><b>${escapeHtml(s.doc)}:</b> <pre>${escapeHtml(s.snippet)}</pre></div>`;
+      });
+      html += '</div>';
+      return html;
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>

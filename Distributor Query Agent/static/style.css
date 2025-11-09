@@ -1,0 +1,111 @@
+:root{
+  --bg-1: #020617; /* near-black blue */
+  --bg-2: #061129; /* darker blue */
+  --card-bg: rgba(10,18,30,0.85);
+  --accent: #00d4ff; /* bright cyan */
+  --accent-2: #6f6cff; /* purple-blue */
+  --muted: #98a0b3;
+  --text-light: #e6eef8;
+  --glass: rgba(255,255,255,0.03);
+  --yellow-1: #FFF9C4; /* soft yellow */
+  --yellow-2: #FFD600; /* vivid yellow */
+  --yellow-text: #111214; /* dark text for contrast */
+  --red-1: #FF3B30; /* bright red for navbar */
+  --red-2: #C62828; /* deeper red */
+}
+
+/* Navbar */
+.top-nav{
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 64px;
+  /* changed to yellow as requested */
+  background: linear-gradient(90deg, var(--yellow-2), #FFEE58);
+  display: flex;
+  align-items: center;
+  box-shadow: 0 6px 20px rgba(3,7,20,0.12);
+  z-index: 1000;
+}
+.top-nav .nav-inner{ width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; display:flex; align-items:center; }
+.brand{ color: var(--yellow-text); font-weight: 800; font-size: 20px; letter-spacing: 1px; }
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial;
+  /* changed background to white per user's last request */
+  background: #ffffff;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center; /* center vertically */
+  min-height: 100vh;
+  padding: 80px 20px 40px; /* leave space for fixed navbar */
+  color: var(--yellow-text);
+}
+
+/* Center page wrap and limit width */
+.page-wrap{ width:100%; display:flex; justify-content:center; align-items:center; }
+
+/* Make the ask container yellow per request and centered on page */
+.container {
+  background: linear-gradient(180deg, var(--yellow-1), var(--yellow-2));
+  padding: 28px;
+  border-radius: 12px;
+  box-shadow: 0 8px 40px rgba(2,8,20,0.06);
+  width: 760px;
+  max-width: 96%;
+  text-align: center;
+  border: 1px solid rgba(0,0,0,0.06);
+  color: var(--yellow-text); /* dark text for readability */
+}
+
+h1 { color: var(--yellow-text); margin: 0 0 8px 0; font-size: 22px; }
+
+.upload-box, .chat-box {
+  margin-top: 18px;
+}
+
+/* inputs/buttons adjusted for yellow container */
+input[type="text"] {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.08);
+  width: 64%;
+  background: rgba(255,255,255,0.98);
+  color: var(--yellow-text);
+  box-shadow: none;
+}
+input[type="text"]::placeholder{ color: rgba(17,18,20,0.45); }
+input[type="text"]:focus{ box-shadow: 0 8px 30px rgba(0,0,0,0.06); border-color: rgba(0,0,0,0.18); }
+
+button {
+  padding: 10px 16px; margin-left: 10px;
+  background: linear-gradient(90deg, #333333, #111111);
+  color: var(--yellow-1); border: none; border-radius: 10px; cursor: pointer; font-weight: 700;
+}
+button:hover{ filter: brightness(1.05); transform: translateY(-2px); }
+
+#responseBox { text-align:left; margin-top:18px; background: rgba(255,255,255,0.96); border-radius:10px; padding:12px; max-height:360px; overflow-y:auto; border: 1px solid rgba(0,0,0,0.06); color: var(--yellow-text); }
+.response-item { margin-bottom: 10px; }
+.response-item p{ margin:6px 0 }
+
+.preview-area {
+  text-align: left;
+  margin-top: 12px;
+}
+
+.table-wrap { overflow-x: auto; margin-top: 8px; border-radius: 8px; }
+.table-wrap table { width:100%; border-collapse: collapse; font-size:13px; }
+.table-wrap th, .table-wrap td { padding:8px 10px; border-bottom: 1px solid rgba(0,0,0,0.06); }
+.table-wrap thead th { background: linear-gradient(90deg, rgba(255,235,59,0.2), rgba(255,222,89,0.12)); color: var(--yellow-text); text-align:left; font-weight:700; }
+.table-wrap tbody tr:nth-child(odd){ background: rgba(0,0,0,0.01); }
+.table-wrap tbody tr:nth-child(even){ background: rgba(0,0,0,0.005); }
+
+.snippets { margin-top: 12px; }
+.snippet{ background: rgba(255,255,255,0.96); border:1px solid rgba(0,0,0,0.06); padding:8px; border-radius:8px; margin-bottom:8px; color: var(--yellow-text); }
+.snippet pre{ color: var(--yellow-text); font-size:13px; white-space:pre-wrap }
+
+/* small screens tweaks */
+@media (max-width: 680px){ input[type="text"]{ width:100% } button{ width:100%; margin-left:0; margin-top:8px } .container{ padding:16px } }
+
+/* keep focus accessibility */
+:focus{ outline: 2px solid rgba(0,0,0,0.12); outline-offset:2px }

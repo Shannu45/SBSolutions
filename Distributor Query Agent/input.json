@@ -1,0 +1,29 @@
+{
+  "requests": [
+    {
+      "id": 1,
+      "query": "List all customers"
+    },
+    {
+      "id": 2,
+      "query": "Show stock for SKU 6084645108425170026"
+    },
+    {
+      "id": 3,
+      "query": "Give me order details for order 12345"
+    },
+    {
+      "id": 4,
+      "query": "What instructions are in the text file?"
+    },
+    {
+      "id": 5,
+      "query": "Tell me about customer John Doe"
+    },
+    {
+      "id": 6,
+      "query": "Some random question about pizzas"
+    }
+  ]
+}
+

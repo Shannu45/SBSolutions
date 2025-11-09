@@ -1,0 +1,35 @@
+{
+  "responses": [
+    {
+      "id": 1,
+      "type": "ok",
+      "text": "[ {\"CustomerID\": \"1001\", \"Name\": \"Acme Corp\", \"Email\": \"contact@acme.example\"}, {\"CustomerID\": \"1002\", \"Name\": \"Beta LLC\", \"Email\": \"sales@beta.example\"} ]"
+    },
+    {
+      "id": 2,
+      "type": "ok",
+      "text": "[ {\"SKU\": \"6084645108425170026\", \"Description\": \"Widget X\", \"Stock\": 42 } ]"
+    },
+    {
+      "id": 3,
+      "type": "ok",
+      "text": "[ {\"OrderID\": \"12345\", \"CustomerID\": \"1001\", \"Total\": 259.50, \"Status\": \"Shipped\" } ]"
+    },
+    {
+      "id": 4,
+      "type": "ok",
+      "text": "These are the instructions from the built-in text file: Make sure to validate incoming orders and update stock accordingly."
+    },
+    {
+      "id": 5,
+      "type": "error",
+      "text": "sorry it's not available"
+    },
+    {
+      "id": 6,
+      "type": "error",
+      "text": "sorry it's not available"
+    }
+  ]
+}
+

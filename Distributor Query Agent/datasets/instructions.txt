@@ -1,0 +1,11 @@
+Instructions:
+
+1. Upload the Excel files in the program:
+    upload datasets/stock.xlsx
+    upload datasets/orders.xlsx
+
+2. Ask questions like:
+    Why is SKU102 out of stock?
+    Show pending orders
+
+3. The agent will respond accordingly.
